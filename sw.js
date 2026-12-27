@@ -1,0 +1,4 @@
+const A='app-2',D='dati-1',L=['./','./app.js','./font.css','./manifest.webmanifest','./icona-180.png','./icona-192.png','./b5.woff2','./b6.woff2','./b7.woff2','./b7i.woff2'],G=['./base.json','./luoghi.json','./nat.bin'];
+addEventListener('install',e=>e.waitUntil((async()=>{await(await caches.open(A)).addAll(L);await(await caches.open(D)).addAll(G);skipWaiting()})()));
+addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==A&&k!==D)await caches.delete(k);await clients.claim()})()));
+addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith((async()=>{const m=await caches.match(e.request,{ignoreSearch:true})||(e.request.mode==='navigate'&&await caches.match('./'));if(m)return m;const r=await fetch(e.request);if(r.ok&&/\.bin$/.test(u.pathname))(await caches.open(D)).put(e.request,r.clone());return r})())});

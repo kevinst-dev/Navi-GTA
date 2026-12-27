@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Navigatore Italia</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icona-180.png"><link rel="icon" href="./icona-192.png"><meta name="theme-color" content="#17191d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Navigatore">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="./font.css">
+<style>
+:root{color-scheme:dark;--ink:#fff;--dim:#b4b9c2;--card:#14161aeb;--line:#343941;--hot:#ff4fa0;--gold:#ffb44d}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#17191d;color:var(--ink);font:500 16px/1.35 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}button{border:0;background:var(--card);cursor:pointer;min-height:44px;border-radius:8px}button:hover{background:#2b2f36}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}svg{display:block;fill:currentColor}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#nav{position:fixed;inset:0;perspective:900px;overflow:hidden;background:#1b1d21}#nav canvas{position:absolute;left:-60%;top:-190%;width:220%;height:330%;transform:rotateX(50deg);transform-origin:50% 78%}
+#nav::after{content:'';position:absolute;inset:0 0 60%;background:linear-gradient(#17191d 30%,#17191d00)}
+#shade{position:fixed;inset:auto 0 0;height:36%;background:linear-gradient(#0000,#000a);pointer-events:none}
+#turn{position:fixed;top:14px;left:16px;display:flex;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:10px 18px 10px 10px;max-width:min(460px,calc(100% - 100px))}
+#turn svg{width:54px;height:54px;flex:none;color:var(--hot)}#turn b{display:block;font-size:32px;font-weight:700;line-height:1}#turn span{display:block;font-size:18px;line-height:1.2;margin-top:3px}
+#tools{position:fixed;top:14px;right:16px;display:flex;flex-direction:column;gap:8px}#tools button{width:48px;height:48px;padding:12px}#tools button[aria-pressed=true]{background:var(--hot);color:#22000f}#btx{padding:0!important;font-weight:700;font-size:18px}
+#radar{position:fixed;left:16px;bottom:16px;width:clamp(180px,24vw,310px)}
+#rbox{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;perspective:420px;background:#1b1d21;border:2px solid #0b0c0e;padding:0;width:100%;display:block}
+#rbox canvas{position:absolute;left:-30%;top:-110%;width:160%;height:270%;transform:rotateX(46deg);transform-origin:50% 74%}
+#bar{height:7px;margin-top:5px;background:#0b0c0ecc;border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--hot)}
+#spd{position:fixed;left:calc(clamp(180px,24vw,310px) + 30px);bottom:14px;display:flex;align-items:flex-end;gap:12px;text-shadow:0 2px 5px #000}#spd b{font-size:46px;font-weight:700;line-height:.85}#spd small{font-size:16px;font-weight:600}
+#lim{width:46px;height:46px;border-radius:50%;background:#fff;border:6px solid #d81f2a;color:#111;font-weight:700;font-size:19px;display:grid;place-content:center;line-height:1;text-shadow:none}
+#cam{position:fixed;left:16px;top:112px;background:var(--gold);color:#241300;font-weight:700;font-size:18px;border-radius:10px;padding:9px 14px}
+#where{position:fixed;right:16px;bottom:14px;text-align:right;text-shadow:0 2px 5px #000,0 0 2px #000;max-width:44vw}#where b{display:block;font-size:clamp(23px,3.2vw,38px);line-height:1.02;font-weight:700;font-style:italic}#where p{margin:4px 0 0;font-size:17px;line-height:1.25}
+#load{position:fixed;inset:0;background:#17191d;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;z-index:5}#load h1{margin:0;font-size:46px;line-height:1;font-style:italic}#load div{width:min(300px,74vw);height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin:auto}#load i{display:block;height:100%;width:0;background:var(--hot)}#load p{margin:0;color:var(--dim)}
+@media(max-width:640px){#turn{top:10px;left:10px;max-width:calc(100% - 78px)}#turn b{font-size:27px}#turn span{font-size:16px}#turn svg{width:44px;height:44px}#tools{top:10px;right:10px}#radar{left:10px;bottom:12px;width:178px}#spd{left:200px;gap:8px}#spd b{font-size:34px}#lim{width:38px;height:38px;border-width:5px;font-size:16px}#cam{left:10px;top:104px;font-size:16px}#where{right:10px;bottom:62px;max-width:calc(100% - 210px)}#where b{font-size:22px}#where p{font-size:15px}}
+</style>
+<div id="nav"><canvas id="full"></canvas></div><div id="shade"></div>
+<div id="turn"><svg id="arrow" viewBox="0 0 24 24"></svg><div><b id="td"></b><span id="tt"></span></div></div>
+<div id="cam" hidden></div>
+<div id="tools"><button id="bmap" aria-label="Mappa e destinazione" title="Mappa (M)"><svg viewBox="0 0 24 24"><path d="M9 3 3 5.500v15L9 18l6 3 6-2.500v-15L15 6zm0 2.300v10.600l-4 1.600V7zm2 .1 3 1.500v11l-3-1.500z"/></svg></button><button id="bgps" aria-label="Naviga con il GPS" title="Naviga con il GPS" aria-pressed="false"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11 1h2v3.100A8 8 0 0 1 19.900 11H23v2h-3.100a8 8 0 0 1-6.900 6.900V23h-2v-3.100A8 8 0 0 1 4.100 13H1v-2h3.100A8 8 0 0 1 11 4.100zm1 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></button><button id="bplay" aria-label="Avvia o ferma la simulazione" title="Avvia o ferma (spazio)" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="pp" d="M6 3l15 9-15 9z"/></svg></button><button id="btx" aria-label="Velocità della simulazione" title="Velocità della simulazione">1×</button><button id="bvoice" aria-label="Guida vocale" title="Guida vocale" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm12.500-1v8a4.500 4.500 0 0 0 0-8zm0-4v2a6.500 6.500 0 0 1 0 12v2a8.500 8.500 0 0 0 0-16z"/></svg></button></div>
+<div id="radar"><button id="rbox" aria-label="Apri la mappa completa"><canvas id="mini"></canvas></button><div id="bar"><i></i></div></div>
+<div id="spd"><b id="kmh">0</b><small>km/h</small><span id="lim" hidden></span></div>
+<div id="where"><b id="street"></b><p id="eta"></p></div>
+<style>
+#big{position:fixed;inset:0;background:#35637f;z-index:3}#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#side{position:absolute;left:16px;top:16px;bottom:16px;width:330px;background:var(--card);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:9px}
+#side header{display:flex;justify-content:space-between;align-items:center}h2{margin:0;font-size:32px;line-height:1;font-style:italic}#bclose{background:var(--hot);color:#22000f;font-weight:700;padding:0 18px}
+#side label{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;color:var(--dim)}
+#side input[type=search]{width:100%;min-height:44px;border:2px solid var(--line);border-radius:8px;background:#0d0f12;padding:4px 12px;user-select:text;-webkit-user-select:text;color:#fff}#side label.on input{border-color:var(--hot)}
+#side .chk{display:flex;gap:10px;min-height:32px;color:var(--ink)}#side .chk input{width:22px;height:22px;accent-color:var(--hot)}
+#list{overflow-y:auto;flex:1;margin:0 -6px}#list button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;background:none;padding:6px 8px;font-size:15px;line-height:1.2}#list button:hover{background:#2f343c}#list b{display:block;font-size:17px;font-weight:600}#list em{font-style:normal;color:var(--dim);flex:none}#list p{padding:0 8px;color:var(--dim);margin:8px 0}
+#sum{font-size:17px}#sum b{font-size:22px}#side small{color:var(--dim);font-size:13px;line-height:1.3}#side a{color:inherit}
+#zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}#zoom button{width:48px;height:48px;font-size:26px;font-weight:600;padding:0}
+@media(max-width:640px){#side{left:0;right:0;top:auto;bottom:0;width:auto;height:52%;border-radius:14px 14px 0 0;padding:11px 14px;gap:7px}h2{font-size:26px}#zoom{bottom:calc(52% + 10px);right:10px}#side small{font-size:13px}}
+</style>
+<section id="big" hidden aria-label="Mappa d’Italia"><canvas id="map"></canvas><div id="side"><header><h2>Italia</h2><button id="bclose">Guida</button></header>
+<label id="la">Da<input id="qa" type="search" autocomplete="off" aria-label="Partenza"></label><label id="lb">A<input id="qb" type="search" autocomplete="off" placeholder="Comune, oppure via e comune" aria-label="Destinazione"></label>
+<div id="row"><label class="chk"><input id="notoll" type="checkbox">Evita i pedaggi</label><button id="off">Offline, 40 MB</button></div><p id="tip" hidden style="margin:0;font-size:15px;color:var(--gold)">Per averla come app: tasto Condividi, poi Aggiungi alla schermata Home.</p><div id="sum"></div><div id="list"></div>
+<small>Strade e autovelox © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), ottobre 2026, via <a href="https://github.com/vincenzobpt/MOTO-HUB-road-data">MOTO-HUB</a>. Comuni GeoNames, coste openpolis e Natural Earth. Versione di prova: non conosce traffico, ZTL, lavori e divieti di svolta. Valgono sempre i cartelli.</small></div>
+<div id="zoom"><button id="zin" aria-label="Ingrandisci">+</button><button id="zout" aria-label="Riduci">−</button><button id="zme" aria-label="Centra su di me"><svg viewBox="0 0 24 24" style="width:24px;margin:auto"><path d="M12 2l7 19-7-4-7 4z"/></svg></button></div></section>
+<div id="load"><h1>Italia</h1><div><i></i></div><p id="lp">Carico la rete stradale</p></div>
+<style>
+#turn,#tools{margin-top:env(safe-area-inset-top)}#cam{margin-top:env(safe-area-inset-top)}#radar,#spd,#where{margin-bottom:env(safe-area-inset-bottom)}#turn,#radar,#spd,#cam{margin-left:env(safe-area-inset-left)}#tools,#where{margin-right:env(safe-area-inset-right)}#side{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#row{display:flex;justify-content:space-between;gap:10px;align-items:center}#off{background:#2b2f36;font-size:15px;padding:0 12px;min-height:44px}@media(max-width:640px){#side{height:58%}#zoom{bottom:calc(58% + 10px)}}
+.car #turn,.car #tools,.car #radar,.car #where,.car #spd,.car #cam,.car #big,.car #shade{display:none!important}
+</style>
+<script src="./app.js"></script>
+<script>if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)document.getElementById('tip').hidden=false;if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js')</script>
+</body>
+</html>
