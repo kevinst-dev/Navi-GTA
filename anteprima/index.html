@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="versione" content="3">
+<meta name="versione" content="4">
 <title>Navigatore Italia</title>
 <link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icona-180.png"><link rel="icon" href="../icona-192.png"><meta name="theme-color" content="#17191d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Navigatore">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -67,9 +67,10 @@ button,input{font:inherit;color:inherit}button{border:0;background:var(--card);c
 #list button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;min-height:54px;border-bottom:1px solid #2b3038;border-radius:0;touch-action:manipulation}#list button:active{background:#3a2030}#list button svg{width:28px;height:28px;padding:5px;border-radius:50%;background:#2f343c;color:#ff8fc2}#list{-webkit-overflow-scrolling:touch}
 @media(max-width:640px){.typing #side{top:var(--vt,0);bottom:auto;height:var(--vh,100%);border-radius:0;padding-top:calc(10px + env(safe-area-inset-top))}.typing #row,.typing #side small,.typing #sum,.typing #tip,.typing #zoom{display:none!important}}
 #eta span{white-space:nowrap}#eta span:first-child{display:block;overflow:hidden;text-overflow:ellipsis}.seg #full{visibility:hidden}.seg #nav::after{display:none}.seg #shade{height:30%}#nav{overflow:hidden}
+#cam.seg-s{background:#fff;color:#14161a}
 .car #turn,.car #tools,.car #radar,.car #where,.car #spd,.car #cam,.car #big,.car #shade{display:none!important}
 </style>
-<script src="./app.js?v=3"></script>
+<script src="./app.js?v=4"></script>
 <script>if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)document.getElementById('tip').hidden=false;</script>
 </body>
 </html>
